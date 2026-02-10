@@ -1,5 +1,11 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import type { Profile } from "@/types";
+import {
+  exportProfiles,
+  downloadJson,
+  readFileAsText,
+  parseImportData,
+} from "@/lib/importExport";
 import { ConfirmDialog } from "./ConfirmDialog";
 import "./ProfileList.css";
 
@@ -10,6 +16,7 @@ interface ProfileListProps {
   onDelete: (id: string) => void;
   onCreate: () => void;
   onFill: (id: string) => void;
+  onImport: (profiles: Profile[]) => void;
 }
 
 export function ProfileList({
@@ -19,13 +26,37 @@ export function ProfileList({
   onDelete,
   onCreate,
   onFill,
+  onImport,
 }: ProfileListProps) {
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   function handleDeleteConfirm() {
     if (deleteTargetId) {
       onDelete(deleteTargetId);
       setDeleteTargetId(null);
+    }
+  }
+
+  function handleExport() {
+    const json = exportProfiles(profiles);
+    downloadJson(json, "peta-peta-profiles.json");
+  }
+
+  async function handleImportFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImportError(null);
+    try {
+      const text = await readFileAsText(file);
+      const imported = parseImportData(text);
+      onImport(imported);
+    } catch (err) {
+      setImportError(err instanceof Error ? err.message : "インポートに失敗しました");
+    }
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
     }
   }
 
@@ -75,6 +106,22 @@ export function ProfileList({
           ))}
         </ul>
       )}
+      <div className="profile-list-actions">
+        <button type="button" className="btn-secondary btn-small" onClick={handleExport} disabled={profiles.length === 0}>
+          エクスポート
+        </button>
+        <button type="button" className="btn-secondary btn-small" onClick={() => fileInputRef.current?.click()}>
+          インポート
+        </button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".json"
+          onChange={handleImportFile}
+          style={{ display: "none" }}
+        />
+      </div>
+      {importError && <p className="import-error">{importError}</p>}
       {deleteTargetId && (
         <ConfirmDialog
           message="このプロファイルを削除しますか？"

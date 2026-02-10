@@ -14,12 +14,14 @@ describe("ProfileList", () => {
   let onDelete: ReturnType<typeof vi.fn>;
   let onCreate: ReturnType<typeof vi.fn>;
   let onFill: ReturnType<typeof vi.fn>;
+  let onImport: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     onSelect = vi.fn();
     onDelete = vi.fn();
     onCreate = vi.fn();
     onFill = vi.fn();
+    onImport = vi.fn();
   });
 
   afterEach(() => {
@@ -35,6 +37,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     expect(screen.getByText("自宅用")).toBeInTheDocument();
@@ -50,6 +53,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     expect(screen.getByText(/プロファイルがありません/)).toBeInTheDocument();
@@ -64,6 +68,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     fireEvent.click(screen.getByText("自宅用"));
@@ -79,6 +84,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     fireEvent.click(screen.getByText("+ 新規作成"));
@@ -94,6 +100,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     const deleteButtons = screen.getAllByTitle("削除");
@@ -112,6 +119,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     const deleteButtons = screen.getAllByTitle("削除");
@@ -129,6 +137,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     const deleteButtons = screen.getAllByTitle("削除");
@@ -146,11 +155,57 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     const fillButtons = screen.getAllByTitle("入力");
     fireEvent.click(fillButtons[0]);
     expect(onFill).toHaveBeenCalledWith("1");
+  });
+
+  it("エクスポートボタンが表示される", () => {
+    render(
+      <ProfileList
+        profiles={profiles}
+        selectedId={null}
+        onSelect={onSelect}
+        onDelete={onDelete}
+        onCreate={onCreate}
+        onFill={onFill}
+        onImport={onImport}
+      />,
+    );
+    expect(screen.getByText("エクスポート")).toBeInTheDocument();
+  });
+
+  it("インポートボタンが表示される", () => {
+    render(
+      <ProfileList
+        profiles={profiles}
+        selectedId={null}
+        onSelect={onSelect}
+        onDelete={onDelete}
+        onCreate={onCreate}
+        onFill={onFill}
+        onImport={onImport}
+      />,
+    );
+    expect(screen.getByText("インポート")).toBeInTheDocument();
+  });
+
+  it("プロファイルが0件の場合エクスポートボタンが無効になる", () => {
+    render(
+      <ProfileList
+        profiles={[]}
+        selectedId={null}
+        onSelect={onSelect}
+        onDelete={onDelete}
+        onCreate={onCreate}
+        onFill={onFill}
+        onImport={onImport}
+      />,
+    );
+    expect(screen.getByText("エクスポート")).toBeDisabled();
   });
 
   it("選択中のプロファイルにselectedクラスが付く", () => {
@@ -162,6 +217,7 @@ describe("ProfileList", () => {
         onDelete={onDelete}
         onCreate={onCreate}
         onFill={onFill}
+        onImport={onImport}
       />,
     );
     const item = screen.getByText("自宅用").closest(".profile-item");

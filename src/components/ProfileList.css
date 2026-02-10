@@ -72,3 +72,22 @@
 .profile-item .btn-icon {
   margin-right: 4px;
 }
+
+.profile-list-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.import-error {
+  color: #e44;
+  font-size: 12px;
+  margin: 8px 0 0;
+}
