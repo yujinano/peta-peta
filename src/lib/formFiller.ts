@@ -86,6 +86,29 @@ export function fillAllFields(
   };
 }
 
+const HIGHLIGHT_STYLE = "outline: 3px solid #4a90d9; outline-offset: 2px; transition: outline 0.15s ease;";
+let highlightedElement: FormElement | null = null;
+let originalOutlineStyle: string = "";
+
+export function highlightField(key: string, root: Document | Element = document): boolean {
+  clearHighlight();
+  const element = findElement(key, root);
+  if (!element) return false;
+  highlightedElement = element;
+  originalOutlineStyle = element.style.cssText;
+  element.style.cssText += HIGHLIGHT_STYLE;
+  element.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+  return true;
+}
+
+export function clearHighlight(): void {
+  if (highlightedElement) {
+    highlightedElement.style.cssText = originalOutlineStyle;
+    highlightedElement = null;
+    originalOutlineStyle = "";
+  }
+}
+
 export function scanFormFields(root: Document | Element = document): string[] {
   const elements = root.querySelectorAll<FormElement>("input, textarea, select");
   const fields: string[] = [];

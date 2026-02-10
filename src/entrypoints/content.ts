@@ -1,4 +1,4 @@
-import { fillField, fillAllFields, scanFormFields } from "@/lib/formFiller";
+import { fillField, fillAllFields, scanFormFields, highlightField, clearHighlight } from "@/lib/formFiller";
 import type { Message, FillResult, ScanResult } from "@/types";
 
 export default defineContentScript({
@@ -33,6 +33,16 @@ export default defineContentScript({
             const foundFields = scanFormFields();
             const response: ScanResult = { foundFields };
             sendResponse(response);
+            break;
+          }
+          case "HIGHLIGHT_FIELD": {
+            highlightField(message.key);
+            sendResponse({ success: true });
+            break;
+          }
+          case "CLEAR_HIGHLIGHT": {
+            clearHighlight();
+            sendResponse({ success: true });
             break;
           }
         }

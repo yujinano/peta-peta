@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { fillField, fillAllFields, scanFormFields } from "@/lib/formFiller";
+import { fillField, fillAllFields, scanFormFields, highlightField, clearHighlight } from "@/lib/formFiller";
 import type { ProfileField } from "@/types";
 
 function createField(key: string, value: string): ProfileField {
@@ -177,6 +177,45 @@ describe("formFiller", () => {
       container.innerHTML = "<div>テキスト</div>";
       const fields = scanFormFields(container);
       expect(fields).toEqual([]);
+    });
+  });
+
+  describe("highlightField", () => {
+    afterEach(() => {
+      clearHighlight();
+    });
+
+    it("対応する要素にアウトラインを付与する", () => {
+      container.innerHTML = '<input name="username" />';
+      const result = highlightField("username", container);
+      expect(result).toBe(true);
+      const input = container.querySelector<HTMLInputElement>('input[name="username"]')!;
+      expect(input.style.outline).toContain("3px solid");
+    });
+
+    it("要素が見つからない場合は false を返す", () => {
+      container.innerHTML = '<input name="other" />';
+      const result = highlightField("nonexistent", container);
+      expect(result).toBe(false);
+    });
+
+    it("clearHighlight でアウトラインが元に戻る", () => {
+      container.innerHTML = '<input name="username" />';
+      const input = container.querySelector<HTMLInputElement>('input[name="username"]')!;
+      const originalStyle = input.style.cssText;
+      highlightField("username", container);
+      clearHighlight();
+      expect(input.style.cssText).toBe(originalStyle);
+    });
+
+    it("連続で highlightField すると前のハイライトが解除される", () => {
+      container.innerHTML = '<input name="first" /><input name="second" />';
+      highlightField("first", container);
+      highlightField("second", container);
+      const first = container.querySelector<HTMLInputElement>('input[name="first"]')!;
+      const second = container.querySelector<HTMLInputElement>('input[name="second"]')!;
+      expect(first.style.outline).toBe("");
+      expect(second.style.outline).toContain("3px solid");
     });
   });
 });

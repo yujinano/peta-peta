@@ -107,6 +107,14 @@ export function FillView({ profile, onBack }: FillViewProps) {
     }
   }
 
+  function handleHighlight(key: string) {
+    sendMessageToTab({ action: "HIGHLIGHT_FIELD", key }).catch(() => {});
+  }
+
+  function handleClearHighlight() {
+    sendMessageToTab({ action: "CLEAR_HIGHLIGHT" }).catch(() => {});
+  }
+
   const matchedCount = fieldStates.filter((f) => f.matched).length;
 
   return (
@@ -137,7 +145,14 @@ export function FillView({ profile, onBack }: FillViewProps) {
 
       <ul className="fill-field-list">
         {fieldStates.map((field) => (
-          <li key={field.id} className={`fill-field-item ${field.status}`}>
+          <li
+            key={field.id}
+            className={`fill-field-item ${field.status}`}
+            onMouseEnter={() => handleHighlight(field.key)}
+            onMouseLeave={handleClearHighlight}
+            onFocus={() => handleHighlight(field.key)}
+            onBlur={handleClearHighlight}
+          >
             <div className="fill-field-info">
               <span className="fill-field-key">{field.key}</span>
               <span className="fill-field-value">{field.value}</span>

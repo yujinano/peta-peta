@@ -14,7 +14,21 @@ export interface ScanFieldsMessage {
   action: "SCAN_FIELDS";
 }
 
-export type Message = FillAllMessage | FillFieldMessage | ScanFieldsMessage;
+export interface HighlightFieldMessage {
+  action: "HIGHLIGHT_FIELD";
+  key: string;
+}
+
+export interface ClearHighlightMessage {
+  action: "CLEAR_HIGHLIGHT";
+}
+
+export type Message =
+  | FillAllMessage
+  | FillFieldMessage
+  | ScanFieldsMessage
+  | HighlightFieldMessage
+  | ClearHighlightMessage;
 
 export interface FillResult {
   success: boolean;
