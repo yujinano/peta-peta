@@ -1,0 +1,144 @@
+.fill-view {
+  padding: 16px;
+}
+
+.fill-view-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fill-view-header h2 {
+  margin: 0;
+  font-size: 16px;
+  flex: 1;
+}
+
+.btn-back {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #555;
+}
+
+.btn-back:hover {
+  background: #f5f5f5;
+}
+
+.fill-error {
+  color: #e44;
+  font-size: 12px;
+  margin: 0 0 8px;
+  padding: 8px;
+  background: #fff0f0;
+  border-radius: 4px;
+}
+
+.fill-scan-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.btn-fill-all {
+  padding: 6px 16px;
+  font-size: 13px;
+}
+
+.fill-field-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fill-field-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.fill-field-item.success {
+  border-color: #4caf50;
+  background: #f0fff0;
+}
+
+.fill-field-item.error {
+  border-color: #e44;
+  background: #fff0f0;
+}
+
+.fill-field-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.fill-field-key {
+  font-weight: bold;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fill-field-value {
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fill-field-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.fill-status-icon {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.status-ok {
+  color: #4caf50;
+  background: #e8f5e9;
+}
+
+.status-ng {
+  color: #e44;
+  background: #ffebee;
+}
+
+.btn-fill-field {
+  padding: 4px 10px;
+  background: #fff;
+  border: 1px solid #4a90d9;
+  border-radius: 4px;
+  color: #4a90d9;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-fill-field:hover {
+  background: #f0f6ff;
+}
