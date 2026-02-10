@@ -13,11 +13,13 @@ describe("ProfileList", () => {
   let onSelect: ReturnType<typeof vi.fn>;
   let onDelete: ReturnType<typeof vi.fn>;
   let onCreate: ReturnType<typeof vi.fn>;
+  let onFill: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     onSelect = vi.fn();
     onDelete = vi.fn();
     onCreate = vi.fn();
+    onFill = vi.fn();
   });
 
   afterEach(() => {
@@ -32,6 +34,7 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     expect(screen.getByText("自宅用")).toBeInTheDocument();
@@ -46,6 +49,7 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     expect(screen.getByText(/プロファイルがありません/)).toBeInTheDocument();
@@ -59,6 +63,7 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     fireEvent.click(screen.getByText("自宅用"));
@@ -73,6 +78,7 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     fireEvent.click(screen.getByText("+ 新規作成"));
@@ -87,6 +93,7 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     const deleteButtons = screen.getAllByTitle("削除");
@@ -104,6 +111,7 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     const deleteButtons = screen.getAllByTitle("削除");
@@ -120,12 +128,29 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     const deleteButtons = screen.getAllByTitle("削除");
     fireEvent.click(deleteButtons[0]);
     fireEvent.click(screen.getByText("キャンセル"));
     expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it("入力ボタンでonFillが呼ばれる", () => {
+    render(
+      <ProfileList
+        profiles={profiles}
+        selectedId={null}
+        onSelect={onSelect}
+        onDelete={onDelete}
+        onCreate={onCreate}
+        onFill={onFill}
+      />,
+    );
+    const fillButtons = screen.getAllByTitle("入力");
+    fireEvent.click(fillButtons[0]);
+    expect(onFill).toHaveBeenCalledWith("1");
   });
 
   it("選択中のプロファイルにselectedクラスが付く", () => {
@@ -136,6 +161,7 @@ describe("ProfileList", () => {
         onSelect={onSelect}
         onDelete={onDelete}
         onCreate={onCreate}
+        onFill={onFill}
       />,
     );
     const item = screen.getByText("自宅用").closest(".profile-item");
