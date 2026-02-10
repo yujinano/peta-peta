@@ -1,0 +1,72 @@
+.field-editor {
+  margin-top: 16px;
+}
+
+.field-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.field-editor-header h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.field-editor-empty {
+  color: #888;
+  font-size: 13px;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.field-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.field-key,
+.field-value {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.btn-icon {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.btn-icon:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.btn-icon.btn-delete {
+  color: #e44;
+  border-color: #e44;
+}
+
+.btn-add {
+  background: none;
+  border: 1px solid #4a90d9;
+  color: #4a90d9;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.btn-add:hover {
+  background: #f0f6ff;
+}
