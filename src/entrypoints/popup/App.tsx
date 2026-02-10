@@ -61,6 +61,12 @@ function App() {
     setMode("fill");
   }
 
+  async function handleImport(imported: Profile[]) {
+    await saveStorage({ profiles: imported });
+    setSelectedId(null);
+    await loadProfiles();
+  }
+
   function handleCancel() {
     setMode("list");
   }
@@ -82,6 +88,7 @@ function App() {
               setMode("create");
             }}
             onFill={handleFill}
+            onImport={handleImport}
           />
         )}
         {mode === "create" && (
