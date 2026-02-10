@@ -5,12 +5,13 @@ import { createProfileRepository } from "@/lib/storage/profileRepository";
 import type { StorageAdapter } from "@/lib/storage/profileRepository";
 import { ProfileList } from "@/components/ProfileList";
 import { ProfileForm } from "@/components/ProfileForm";
+import { FillView } from "@/components/FillView";
 import "./App.css";
 
 const adapter: StorageAdapter = { load: loadStorage, save: saveStorage };
 const repo = createProfileRepository(adapter);
 
-type Mode = "list" | "create" | "edit";
+type Mode = "list" | "create" | "edit" | "fill";
 
 function App() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
@@ -55,6 +56,11 @@ function App() {
     setMode("edit");
   }
 
+  function handleFill(id: string) {
+    setSelectedId(id);
+    setMode("fill");
+  }
+
   function handleCancel() {
     setMode("list");
   }
@@ -75,6 +81,7 @@ function App() {
               setSelectedId(null);
               setMode("create");
             }}
+            onFill={handleFill}
           />
         )}
         {mode === "create" && (
@@ -86,6 +93,13 @@ function App() {
             profile={selectedProfile}
             onSave={handleUpdate}
             onCancel={handleCancel}
+          />
+        )}
+        {mode === "fill" && selectedProfile && (
+          <FillView
+            key={selectedProfile.id}
+            profile={selectedProfile}
+            onBack={handleCancel}
           />
         )}
       </div>
